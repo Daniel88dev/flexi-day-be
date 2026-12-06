@@ -69,13 +69,22 @@ jobs:
           echo "::error::This pull request changes Assistant paths, but a fork's pull request gets no eval key. A maintainer has to run the eval from a branch in this repository."
           exit 1
 
+      # Dependabot runs read only Dependabot secrets, never this environment's eval key.
+      - name: Skip the eval for Dependabot
+        if: steps.diff.outputs.run == 'true' && github.actor == 'dependabot[bot]'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          echo "::warning::Dependabot changed Assistant paths, but its runs get no eval key, so the eval is skipped. Before merging, run it by hand: gh workflow run assistant-eval.yml --ref $HEAD_REF -f scope=smoke"
+
   eval:
     name: Run the eval
     needs: changes
     if: >-
       always() &&
       (github.event_name != 'pull_request' ||
-      (needs.changes.result == 'success' && needs.changes.outputs.run == 'true'))
+      (needs.changes.result == 'success' && needs.changes.outputs.run == 'true' &&
+      github.actor != 'dependabot[bot]'))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     environment: assistant-eval
