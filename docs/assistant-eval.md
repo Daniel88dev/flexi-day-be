@@ -102,4 +102,7 @@ article edit that makes answers worse. On a pull request the workflow diffs agai
 config, the eval, the KB snapshot or the Anthropic SDK version change; otherwise the
 `assistant-eval` job passes in seconds. `PR_SCOPE` at the top switches pull requests between the
 full suite and the smoke set. A fork's pull request that touches those paths fails with a "no key"
-message. Making `assistant-eval` a required check is T-737's.
+message. A Dependabot run gets only Dependabot secrets, never the `assistant-eval` environment's
+key, so on a Dependabot pull request the eval is skipped with a warning and `assistant-eval` passes.
+An Anthropic SDK bump from Dependabot is then checked by hand, with the `workflow_dispatch` run the
+warning names, before it merges. Making `assistant-eval` a required check is T-737's.
