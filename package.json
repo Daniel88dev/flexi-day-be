@@ -72,7 +72,7 @@
     "compression": "^1.8.2",
     "cors": "^2.8.5",
     "croner": "^11.0.1",
-    "date-holidays": "^3.38.1",
+    "date-holidays": "^4.0.1",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "exceljs": "^4.4.0",
