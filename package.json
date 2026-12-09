@@ -99,7 +99,7 @@
     "@sentry/cli": "^3.8.2",
     "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.19",
-    "@types/eslint-plugin-security": "^3.0.0",
+    "@types/eslint-plugin-security": "^4.2.1",
     "@types/express": "^5.0.3",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
