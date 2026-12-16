@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       libheif-js:
-        specifier: ^1.23.5
-        version: 1.23.5
+        specifier: ^1.23.7
+        version: 1.23.7
       sharp:
         specifier: ^0.35.6
         version: 0.35.6
@@ -186,8 +186,8 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  libheif-js@1.23.5:
-    resolution: {integrity: sha512-umXZPthnWZtF3iG/5mQG+AZ2V6i0UeYpo3z2CkggTEgL8dKmIIwJT6TDuAMuabXa1yTW8uJ1ZAgR+CxNTklYYw==}
+  libheif-js@1.23.7:
+    resolution: {integrity: sha512-jX25Uc3WYfIG3w3FJAMOIsW+H1mbnjcTA9S0E+a272o4WKQNgUBXMhWpPFijvwzHU2D0nKVuNx0zJY4qYk0dwg==}
     engines: {node: '>=8.0.0'}
 
   semver@7.8.6:
@@ -322,7 +322,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  libheif-js@1.23.5: {}
+  libheif-js@1.23.7: {}
 
   semver@7.8.6: {}
 
