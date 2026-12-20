@@ -449,7 +449,7 @@ const run = (session: FakeSession, input: { calls: ToolCall[] | null; inputChars
 };
 
 const ingest = (session: FakeSession, events: SessionInputEvent[]): SessionEvent[] => {
-  const logged = events.map((event) => log(session, event as unknown as Record<string, unknown>));
+  const logged = events.map((event) => log(session, event));
   const user = events.find((event) => event.type === "user.message");
   const system = events.find((event) => event.type === "system.message");
   if (system && /language:\s*(czech|cs)/i.test(textOf(system))) session.language = "cs";
