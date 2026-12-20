@@ -93,10 +93,11 @@ describe("computePublicHolidays", () => {
   });
 
   it("lists a day two holidays cover once, under the first holiday", () => {
-    const dates = datesOf("KR", 2027);
-    expect(dates.filter((date) => date === "2027-02-09")).toHaveLength(1);
-    const kr = namesByDate("KR", 2027);
-    expect(kr.get("2027-02-09")).toBe(kr.get("2027-02-07"));
+    // Chuseok 2028 runs Oct 2-4; National Foundation Day is Oct 3.
+    const dates = datesOf("KR", 2028);
+    expect(dates.filter((date) => date === "2028-10-03")).toHaveLength(1);
+    const kr = namesByDate("KR", 2028);
+    expect(kr.get("2028-10-03")).toBe(kr.get("2028-10-02"));
   });
 
   it("keeps a holiday shorter than a day, or shortened by a DST change, to one row", () => {
