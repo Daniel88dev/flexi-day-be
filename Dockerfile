@@ -19,18 +19,17 @@ COPY drizzle.config.ts ./
 COPY src ./src
 RUN pnpm run build
 
-# Sentry source maps: inject debug IDs and upload the maps so prod stack traces
-# resolve to TS source. Skipped when the sentry_auth_token secret is absent (e.g.
-# local docker build). APP_VERSION (git SHA) is the release; must match instrument.ts.
+# Sentry source maps: upload injects debug IDs into dist and uploads the maps so prod
+# stack traces resolve to TS source. Skipped when the sentry_auth_token secret is absent
+# (e.g. local docker build). APP_VERSION (git SHA) is the release; must match instrument.ts.
+# The CLI reads org and project from the SENTRY_ORG and SENTRY_PROJECT build args.
 ARG APP_VERSION=unknown
 ARG SENTRY_ORG=freelancer-ldp
 ARG SENTRY_PROJECT=flexi-day-be
 RUN --mount=type=secret,id=sentry_auth_token \
   if [ -f /run/secrets/sentry_auth_token ]; then \
     export SENTRY_AUTH_TOKEN="$(cat /run/secrets/sentry_auth_token)"; \
-    pnpm exec sentry-cli sourcemaps inject ./dist && \
-    pnpm exec sentry-cli sourcemaps upload \
-      --org "$SENTRY_ORG" --project "$SENTRY_PROJECT" --release "$APP_VERSION" ./dist; \
+    pnpm exec sentry sourcemaps upload --release "$APP_VERSION" ./dist; \
   else \
     echo "sentry_auth_token secret not provided; skipping source map upload"; \
   fi

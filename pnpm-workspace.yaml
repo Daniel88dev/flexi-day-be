@@ -9,7 +9,6 @@ blockExoticSubdeps: true
 trustLockfile: false
 
 allowBuilds:
-  "@sentry/cli": false
   "@sentry/node-cpu-profiler": false
   esbuild: false
   sharp: false
