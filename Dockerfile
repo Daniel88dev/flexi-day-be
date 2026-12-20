@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # pnpm for the build stages, the same version as packageManager in package.json
-FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS pnpm
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS pnpm
 COPY --from=ghcr.io/pnpm/pnpm:12.16.1-alpine@sha256:3b67e34454e18e4797a50ade3176dde31cec13ad6670f460a81bdf6e1d8b547b /opt/pnpm /opt/pnpm
 RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
 WORKDIR /app
@@ -40,7 +40,7 @@ RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
   pnpm install --frozen-lockfile --prod --store-dir /var/cache/pnpm
 
 # runtime stage: starts with node, so it carries no pnpm
-FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS runner
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS runner
 WORKDIR /app
 
 # safe defaults
